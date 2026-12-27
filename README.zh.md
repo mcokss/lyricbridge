@@ -1,3 +1,7 @@
+> **LyricBridge Coexist** · 本分支使用独立应用 ID，可与官方网易云音乐分别安装。尚未验证 ColorOS 原生锁屏歌词显示。
+>
+> `io.github.mcokss.lyricbridge` · [Fork](https://github.com/mcokss/lyricbridge/tree/coexist)
+
 # LyricBridge
 
 **阅读语言：** [Русский](README.md) · [English](README.en.md) · [日本語](README.ja.md)
@@ -48,7 +52,7 @@ LyricBridge 的做法：
 1. 通过 `NotificationListenerService` **读取任意播放器的活动 `MediaSession`** —— 系统会提供标题、艺术家、时长、封面和播放位置。
 2. **查找歌词**：开放数据库 [lrclib.net](https://lrclib.net)、本地文件、用户绑定内容，或播放器自身发布的 LRC（`ucar.media.metadata.LYRICS_WHOLE`、`lyricInfo`，QQ 音乐、酷狗、网易云即如此）。
 3. **发布自己的代理 `MediaSession`**，其中 `lyricInfo` 键（包含 `songName`、`artist`、`lyric`、`songId` 等字段的 JSON）正是 SystemUI 中 `LyricParser` 所读取的内容。
-4. **伪装成白名单包名**（`com.netease.cloudmusic`），否则 ColorOS 不会开启歌词层。
+4. 本分支使用独立应用 ID，可与官方网易云音乐分别安装。尚未验证 ColorOS 原生锁屏歌词显示。
 5. 播放/暂停/上一首/下一首/拖动进度都会**转发给真正的播放器**。
 
 ### 关键经验

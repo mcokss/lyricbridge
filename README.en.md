@@ -1,3 +1,7 @@
+> **LyricBridge Coexist** · This branch uses a separate application ID for side-by-side installation with NetEase Cloud Music. Native ColorOS lock screen lyrics remain unverified.
+>
+> `io.github.mcokss.lyricbridge` · [Fork](https://github.com/mcokss/lyricbridge/tree/coexist)
+
 # LyricBridge
 
 **Read in:** [Русский](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
@@ -48,7 +52,7 @@ LyricBridge works around this:
 1. **Reads the active `MediaSession`** of any player through `NotificationListenerService` — the system itself provides title, artist, duration, artwork and position.
 2. **Finds the lyrics** in the open [lrclib.net](https://lrclib.net) database, in a local file, in the user's pinned choice, or in player metadata when the player publishes LRC (`ucar.media.metadata.LYRICS_WHOLE`, `lyricInfo` — as QQ Music, Kugou and NetEase do).
 3. **Publishes its own proxy `MediaSession`** with the `lyricInfo` key (JSON with `songName`, `artist`, `lyric`, `songId` and more) — that is exactly what `LyricParser` in SystemUI reads.
-4. **Masks as a whitelisted package** (`com.netease.cloudmusic`); otherwise ColorOS will not enable the lyric layer.
+4. This branch uses a separate application ID for side-by-side installation with NetEase Cloud Music. Native ColorOS lock screen lyrics remain unverified.
 5. Controls — play/pause/next/prev/seek — are **forwarded to the real player**.
 
 ### Key technical details

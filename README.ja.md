@@ -1,3 +1,7 @@
+> **LyricBridge Coexist** · このブランチでは独自のアプリ ID を使用し、NetEase Cloud Music と共存できます。ColorOS 標準のロック画面での歌詞表示は未検証です。
+>
+> `io.github.mcokss.lyricbridge` · [Fork](https://github.com/mcokss/lyricbridge/tree/coexist)
+
 # LyricBridge
 
 **言語：** [Русский](README.md) · [English](README.en.md) · [中文](README.zh.md)
@@ -48,7 +52,7 @@ LyricBridge は次のように回避します：
 1. `NotificationListenerService` 経由で**任意のプレイヤーの `MediaSession` を読み取る** — タイトル、アーティスト、長さ、カバー、再生位置はシステムが提供します。
 2. **歌詞を取得**：オープンな [lrclib.net](https://lrclib.net)、ローカルファイル、ユーザーが紐付けた歌詞、またはプレイヤーが公開する LRC（`ucar.media.metadata.LYRICS_WHOLE`、`lyricInfo` — QQ Music、Kugou、NetEase など）。
 3. **代理の `MediaSession` を公開**し、`lyricInfo` キー（`songName`、`artist`、`lyric`、`songId` などを含む JSON）を設定 — SystemUI の `LyricParser` が読むのはこれです。
-4. **ホワイトリストのパッケージ名を偽装**（`com.netease.cloudmusic`）。そうしないと ColorOS は歌詞レイヤーを有効にしません。
+4. このブランチでは独自のアプリ ID を使用し、NetEase Cloud Music と共存できます。ColorOS 標準のロック画面での歌詞表示は未検証です。
 5. 再生/一時停止/次へ/前へ/シークは**実際のプレイヤーへ転送**されます。
 
 ### 実践で分かった要点

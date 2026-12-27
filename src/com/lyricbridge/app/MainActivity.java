@@ -153,7 +153,7 @@ public class MainActivity extends Activity {
     private boolean updateChecked;
     private static final String CURRENT_VERSION = "0.6.1";
     private static final String RELEASES_API =
-            "https://api.github.com/repos/ShadowBonn21/lyricbridge/releases/latest";
+            "https://api.github.com/repos/mcokss/lyricbridge/releases/latest";
     private LinearLayout warnBlock;
 
     private void refreshPlayerUi() {
@@ -894,7 +894,7 @@ public class MainActivity extends Activity {
             java.util.List<android.content.pm.ApplicationInfo> all =
                     pm.getInstalledApplications(android.content.pm.PackageManager.GET_META_DATA);
             java.util.List<android.content.pm.ApplicationInfo> sorted = new ArrayList<>(all);
-            sorted.removeIf(ai -> "com.netease.cloudmusic".equals(ai.packageName));
+            sorted.removeIf(ai -> getPackageName().equals(ai.packageName));
             sorted.sort((a, b) -> {
                 int ra = recent.indexOf(a.packageName);
                 int rb = recent.indexOf(b.packageName);

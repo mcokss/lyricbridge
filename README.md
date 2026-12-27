@@ -1,3 +1,7 @@
+> **LyricBridge Coexist** · Эта ветка использует отдельный идентификатор приложения для совместной установки с NetEase Cloud Music. Отображение текста на экране блокировки ColorOS не проверено.
+>
+> `io.github.mcokss.lyricbridge` · [Fork](https://github.com/mcokss/lyricbridge/tree/coexist)
+
 # LyricBridge
 
 **Читать на:** [English](README.en.md) · [中文](README.zh.md) · [日本語](README.ja.md)
@@ -48,7 +52,7 @@ LyricBridge обходит это так:
 1. **Читает активную `MediaSession`** любого плеера через `NotificationListenerService` — система сама отдаёт название, исполнителя, длительность, обложку и позицию.
 2. **Находит текст** в открытой базе [lrclib.net](https://lrclib.net), в локальном файле, в закреплении пользователя или в метаданных плеера, если тот публикует LRC (`ucar.media.metadata.LYRICS_WHOLE`, `lyricInfo` — так делают QQ Music, Kugou, NetEase).
 3. **Публикует свою `MediaSession`-двойника** с ключом `lyricInfo` (JSON с полями `songName`, `artist`, `lyric`, `songId` и др.) — именно его читает `LyricParser` в SystemUI.
-4. **Маскируется под пакет из белого списка** (`com.netease.cloudmusic`), иначе ColorOS не включит слой текста.
+4. Эта ветка использует отдельный идентификатор приложения для совместной установки с NetEase Cloud Music. Отображение текста на экране блокировки ColorOS не проверено.
 5. Управление — play/pause/next/prev/seek — **пробрасывается в настоящий плеер**.
 
 ### Ключевые технические детали

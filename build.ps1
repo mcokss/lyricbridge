@@ -1,10 +1,16 @@
 # build.ps1 - builds LyricBridge APK without Gradle: aapt2 -> javac -> d8 -> zipalign -> apksigner
 $ErrorActionPreference = "Stop"
 
-$SDK   = "C:\Users\Administrator\AppData\Local\Android\Sdk"
-$BT    = "$SDK\build-tools\35.0.1"
-$PLAT  = "$SDK\platforms\android-35\android.jar"
-$JDK   = "C:\Program Files\Android\Android Studio\jbr"
+$SDK = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { "$env:LOCALAPPDATA\Android\Sdk" }
+$BT = (Get-ChildItem "$SDK\build-tools" -Directory |
+    Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' } |
+    Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1).FullName
+$PLAT = "$SDK\platforms\android-35\android.jar"
+$JDK = $env:JAVA_HOME
+if (-not $JDK) {
+    $JDK = (java -XshowSettings:properties -version 2>&1 | Select-String 'java\.home = ' | Select-Object -First 1).Line.Split('=',2)[1].Trim()
+}
+if (!(Test-Path "$JDK\bin\javac.exe") -or !(Test-Path $PLAT) -or !$BT) { throw "Set JAVA_HOME and ANDROID_HOME and install SDK 35 with build tools." }
 $ROOT  = $PSScriptRoot
 
 $env:JAVA_HOME = $JDK
